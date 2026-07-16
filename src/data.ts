@@ -15,7 +15,10 @@ export type Category = {
   works: Work[];
 };
 
-const IMG = "/works/";
+export const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
+const IMG = asset("works/");
 
 export const categories: Category[] = [
   {
@@ -332,7 +335,7 @@ export const categories: Category[] = [
 
 export const pressImage = IMG + "TinAling-press.jpg";
 
-export const aboutImage = "/about.png";
+export const aboutImage = asset("about.png");
 
 export const allWorks: Work[] = categories.flatMap((c) => c.works);
 
@@ -363,12 +366,12 @@ export const heroWorks: Work[] = heroIds
 
 // ── Home page: a small, still set of images with left/right arrows ──
 export const homeSlides: string[] = [
-  "/home-1.jpg",
-  "/home-2.webp",
-  "/home-3.webp",
+  asset("home-1.jpg"),
+  asset("home-2.webp"),
+  asset("home-3.webp"),
 ];
 
-export const aboutCloser = "/about-closer.jpg";
+export const aboutCloser = asset("about-closer.jpg");
 
 // ── Work grouped by year (newest first). Works without a year fall into 2021. ──
 export const worksByYear: { year: string; works: Work[] }[] = (() => {

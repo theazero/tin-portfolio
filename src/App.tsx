@@ -3,6 +3,7 @@ import {
   worksByYear,
   allWorks,
   portraitWorkIds,
+  asset,
   homeSlides,
   aboutImage,
   aboutCloser,
@@ -179,7 +180,7 @@ function FloatingHead() {
       aria-hidden="true"
       onPointerDown={onDown}
     >
-      <img src="/works/huvud-cutout.png" alt="" draggable={false} />
+      <img src={asset("works/huvud-cutout.png")} alt="" draggable={false} />
     </div>
   );
 }
