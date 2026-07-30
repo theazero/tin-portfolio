@@ -9,9 +9,11 @@ import {
   aboutCloser,
   cvSections,
   educationEntries,
+  projects,
+  projectPiecesLabel,
 } from "./data";
 
-type View = "home" | "work" | "exhibitions" | "about";
+type View = "home" | "work" | "projects" | "exhibitions" | "about";
 
 /* ── Custom red cursor ───────────────────────────────── */
 
@@ -207,21 +209,28 @@ function TopBar({
           className={`topnav-link ${view === "work" ? "is-active" : ""}`}
           onClick={() => onNav("work")}
         >
-          Work
+          Verk
+        </button>
+        <button
+          type="button"
+          className={`topnav-link ${view === "projects" ? "is-active" : ""}`}
+          onClick={() => onNav("projects")}
+        >
+          Projekt
         </button>
         <button
           type="button"
           className={`topnav-link ${view === "exhibitions" ? "is-active" : ""}`}
           onClick={() => onNav("exhibitions")}
         >
-          Exhibitions
+          Utställningar
         </button>
         <button
           type="button"
           className={`topnav-link ${view === "about" ? "is-active" : ""}`}
           onClick={() => onNav("about")}
         >
-          About
+          Om
         </button>
       </nav>
     </header>
@@ -421,12 +430,120 @@ function Lightbox({
   );
 }
 
+/* ── Projects (series / examensarbeten) ──────────────── */
+
+function Projects({ onOpen }: { onOpen: (id: string) => void }) {
+  return (
+    <div className="page projects-page panel-fade">
+      <h1 className="display-heading projects-page-title">Projekt</h1>
+
+      {projects.map((project) => (
+        <section key={project.id} className="project-section">
+          <div className="project-header">
+            <p className="project-kind">{project.kind}</p>
+            <h2 className="display-heading project-title">{project.title}</h2>
+            <p className="project-meta">
+              <span className="project-years">{project.years}</span>
+              {project.venue && (
+                <>
+                  <span className="project-meta-sep"> · </span>
+                  <span>{project.venue}</span>
+                </>
+              )}
+            </p>
+          </div>
+
+          {project.description.map((para, i) => (
+            <p key={i} className="body-text project-text">
+              {para}
+            </p>
+          ))}
+
+          {project.link && (
+            <p className="project-link-row">
+              <a
+                href={project.link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                {project.link.label} →
+              </a>
+            </p>
+          )}
+
+          {project.pieces.length > 0 && (
+            <div className="project-works">
+              <h3 className="project-works-label">
+                {projectPiecesLabel[project.kind]}
+              </h3>
+              <div className="project-work-grid">
+                {project.pieces.map((piece) => {
+                  const linked = piece.workId
+                    ? allWorks.find((w) => w.id === piece.workId)
+                    : undefined;
+                  const image = linked?.image ?? piece.image;
+                  const title = linked?.title ?? piece.title;
+                  const sub = [linked?.size ?? piece.size, linked?.year ?? piece.year]
+                    .filter(Boolean)
+                    .join(" · ");
+
+                  if (image && linked) {
+                    return (
+                      <button
+                        key={piece.workId ?? piece.title}
+                        className={`work-cell${portraitWorkIds.has(linked.id) ? " work-cell-portrait" : ""}`}
+                        onClick={() => onOpen(linked.id)}
+                      >
+                        <div className="work-cell-img">
+                          <img src={image} alt={title} />
+                        </div>
+                        <div className="work-cell-meta">
+                          <span className="work-cell-title">{title}</span>
+                          <span className="work-cell-sub">{sub}</span>
+                        </div>
+                      </button>
+                    );
+                  }
+
+                  if (image) {
+                    return (
+                      <div key={piece.title} className="work-cell">
+                        <div className="work-cell-img">
+                          <img src={image} alt={piece.title} />
+                        </div>
+                        <div className="work-cell-meta">
+                          <span className="work-cell-title">{piece.title}</span>
+                          <span className="work-cell-sub">{sub}</span>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div key={piece.title} className="project-piece-text">
+                      <span className="work-cell-title">{piece.title}</span>
+                      <span className="work-cell-sub">
+                        {[piece.technique, piece.year].filter(Boolean).join(" · ")}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /* ── Exhibitions / CV ────────────────────────────────── */
 
 function Exhibitions() {
   return (
     <div className="page cv-page panel-fade">
-      <h1 className="display-heading cv-name">Exhibitions</h1>
+      <h1 className="display-heading cv-name">Utställningar</h1>
 
       {cvSections.map((section) => (
         <section key={section.title} className="cv-section">
@@ -456,7 +573,7 @@ const aboutBioRest =
 function About() {
   return (
     <div className="page about-page panel-fade">
-      <h1 className="display-heading about-page-title">About</h1>
+      <h1 className="display-heading about-page-title">Om</h1>
       <div className="about-grid">
         <div className="about-photo">
           <img src={aboutImage} alt="Tin Åling med sina verk" />
@@ -466,7 +583,7 @@ function About() {
             <strong>Tin Åling</strong> {aboutBioRest}
           </p>
 
-          <h2 className="display-heading about-subhead">Education</h2>
+          <h2 className="display-heading about-subhead">Utbildning</h2>
           <ul className="cv-list about-cv-list">
             {educationEntries.map((entry, idx) => (
               <li key={idx} className="cv-row">
@@ -533,6 +650,7 @@ export default function App() {
 
       {view === "home" && <Hero />}
       {view === "work" && <WorkGallery onOpen={openWork} />}
+      {view === "projects" && <Projects onOpen={openWork} />}
       {view === "exhibitions" && <Exhibitions />}
       {view === "about" && <About />}
 

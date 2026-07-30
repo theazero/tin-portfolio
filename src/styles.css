@@ -522,6 +522,159 @@ body {
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
 }
 
+/* ── Projects ────────────────────────────────────────── */
+
+.projects-page {
+  max-width: 960px;
+}
+
+.projects-page-title {
+  font-size: clamp(38px, 6vw, 60px);
+  color: var(--ink);
+  text-align: center;
+  margin: 0 0 48px 0;
+}
+
+.project-section {
+  margin-bottom: 72px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.project-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.project-header {
+  margin-bottom: 20px;
+}
+
+.project-kind {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px 0;
+}
+
+.project-title {
+  font-size: clamp(32px, 4.5vw, 44px);
+  color: var(--accent);
+  margin: 0 0 8px 0;
+}
+
+.project-meta {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.project-years {
+  color: var(--accent);
+}
+
+.project-text {
+  max-width: 640px;
+}
+
+.project-link-row {
+  margin: 0 0 24px 0;
+}
+
+.project-link {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.project-works {
+  margin-top: 32px;
+}
+
+.project-works-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 20px 0;
+}
+
+.project-work-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 28px;
+}
+
+.project-work-grid .work-cell {
+  flex: 0 1 calc(50% - 14px);
+  max-width: 380px;
+}
+
+.project-work-grid .work-cell-portrait {
+  flex: 0 1 calc(50% - 14px);
+  max-width: 280px;
+}
+
+.project-piece-text {
+  flex: 0 1 calc(50% - 14px);
+  max-width: 380px;
+  padding: 10px 2px;
+}
+
+.project-piece-text .work-cell-title {
+  display: block;
+}
+
+.project-piece-text .work-cell-sub {
+  display: block;
+  margin-top: 2px;
+}
+
+.project-more-works {
+  margin-top: 28px;
+}
+
+.project-more-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 640px;
+}
+
+.project-more-list li {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.project-more-list li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 560px) {
+  .project-work-grid .work-cell,
+  .project-work-grid .work-cell-portrait,
+  .project-piece-text {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+}
+
 /* ── Exhibitions / CV ────────────────────────────────── */
 
 .cv-page {
